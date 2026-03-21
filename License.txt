@@ -1,0 +1,192 @@
+Game Name: Chronos Zero
+Course: CSYE7270 – Building Virtual Environments
+Assignment: 5 — Particle Effects
+Name: Yeshwanth Balaji
+NUID: 002378751
+
+--------------------------------------------------
+LICENSE INFORMATION
+--------------------------------------------------
+
+This project is licensed under the MIT License.
+
+The MIT License permits others to use, copy, modify, and distribute this software
+for academic and learning purposes, provided that proper credit is given to the
+original author.
+
+All original particle systems, custom materials, parameter tuning, visual design,
+prompt engineering for concept art, and video documentation created for this
+assignment belong to the student listed above.
+
+--------------------------------------------------
+ORIGINAL WORK IMPLEMENTED
+--------------------------------------------------
+
+The following work was implemented independently for this assignment:
+
+Niagara Particle Systems:
+
+• NS_DataCoreVortex — Data Core Energy Vortex system with two emitters:
+  - CoreBurst: One-shot burst of 80 particles using Curl Noise Force (Strength: 150)
+    combined with Point Attraction Force (Strength: -50) to create a spiral vortex shape.
+    This force combination is original and not derived from any single tutorial.
+  - AmbientLoop: Continuous emitter at 15 particles/sec with Curl Noise Force
+    (Strength: 60) for persistent ambient energy glow.
+  - Custom 4-stop color gradient: Cyan → White → Orange → Deep Red,
+    designed to mirror the game's environmental lighting transition from
+    normal facility lighting to emergency red lockdown state.
+
+• NS_LockdownSparks — Emergency Lockdown Sparks system with two emitters:
+  - SparkShower: 30 particles/sec with full gravity (Z: -980), Analytical Plane
+    collision with Restitution 0.3 and Friction 0.5, Kill on Collision count of 2.
+    Hot metal color gradient: White-Yellow → Orange-Yellow → Deep Orange → Dark Red.
+  - SmokeWisp: 3 particles/sec sparse smoke with Curl Noise Force (Strength: 30)
+    for organic drift, Translucent blending for light-obscuring behavior,
+    and Scale Sprite Size over life (0.5× to 2.0×) for expanding smoke.
+
+Custom Materials:
+
+• M_EnergyParticle — Additive blending, Unlit shading, Particle Color multiplied
+  by 5.0× emissive constant, RadialGradientExponential for soft circular edges.
+  Used for both vortex emitters.
+
+• M_SparkParticle — Additive blending, Unlit shading, Particle Color multiplied
+  by 8.0× emissive constant for brighter white-hot spark appearance.
+  Used for spark shower emitter.
+
+• M_SmokeWisp — Translucent blending (not Additive, intentionally chosen so
+  smoke obscures rather than adds brightness), Unlit shading, Particle Color
+  directly connected to Emissive and Opacity. Used for smoke emitter.
+
+Optimization:
+
+• All emitters configured with CPUSim for Apple Silicon (MacBook Air) stability
+• Fixed Bounds enabled on both Niagara systems
+• All materials use Unlit shading to bypass lighting pipeline
+• Total particle budget maintained under 400 particles at any given time
+• Short spark lifetimes (0.3–0.8s) to minimize active particle count
+
+Visual Design:
+
+• 2 concept art images generated using Google Gemini AI with custom prompts
+  to establish visual design targets before building the particle effects
+• Video intro slides generated using Leonardo AI and Gemini AI
+
+--------------------------------------------------
+REFERENCED / LEARNING RESOURCES
+--------------------------------------------------
+
+The following tutorials and resources were used for learning foundational
+Niagara techniques. No effects were directly copied from any tutorial.
+All parameter values, force combinations, color gradients, and material
+configurations were designed independently for Chronos Zero.
+
+Niagara Beginner Tutorial (Primary Learning Resource):
+UE5 Niagara Beginner Tutorial — Starter Course by CGHOW (Ashif Ali)
+YouTube: https://www.youtube.com/watch?v=gxBbKFoS-ks
+Channel: https://www.youtube.com/c/CGHOW
+Website: https://cghow.com/unreal-engine-5-niagara-beginner-tutorial-ue5-niagara-starter-course/
+Used to learn: Niagara interface, Spawn modules, Initialize Particle,
+Shape Location, Sprite Renderer, Forces (Gravity, Curl Noise, Point
+Attractor), Color and Size over life curves.
+
+Curl Noise and Point Attractor Tutorial:
+Intro to Niagara — Curl Noise, Point Attractor, Sine by CGHOW (Ashif Ali)
+YouTube: https://www.youtube.com/watch?v=I3G_rOQArQU 
+Website: https://cghow.com/introduction-to-niagara/
+Medium: https://cghow.medium.com/intro-to-niagara-curl-noise-point-attractor-sine-unreal-engine-niagara-tutorial-46167531aef6
+Used to learn: Individual behavior of Curl Noise Force and Point Attraction
+Force modules. These were combined in a novel way to create the vortex effect.
+
+Lightning Tutorial (Spark Reference):
+Lightning in UE5 Niagara Tutorial by CGHOW (Ashif Ali)
+YouTube: https://www.youtube.com/watch?v=KuoMGabtpEo
+Website: https://cghow.com/lightning-in-ue5-niagara-tutorial/
+Used to learn: Spark particle velocity patterns, smoke emitter techniques,
+and Blueprint triggering for Niagara systems.
+
+CGHOW Full Niagara Tutorials Playlist:
+https://www.youtube.com/playlist?list=PLwMiBtF6WzsoN1MKHh1RjHqyE1LJWC3iP
+
+Unreal Engine Documentation:
+Niagara Visual Effects — Official Documentation
+https://docs.unrealengine.com/5.0/en-US/niagara-visual-effects/
+Niagara Tutorials — Epic Developer Community
+https://dev.epicgames.com/documentation/en-us/unreal-engine/tutorials-for-niagara-effects-in-unreal-engine
+
+--------------------------------------------------
+AI TOOLS DISCLOSURE
+--------------------------------------------------
+
+The following AI tools were used during development:
+
+• Claude (Anthropic) — Used for assignment planning, step-by-step Niagara
+  build guidance, material setup instructions, video script structuring,
+  documentation writing assistance, and optimization recommendations.
+  All AI-assisted suggestions were reviewed, understood, and implemented
+  manually by the student.
+
+• Google Gemini — Used for generating 2 concept art images representing
+  the visual design targets for both particle effects (Data Core Energy
+  Vortex and Emergency Lockdown Sparks). These images served as design
+  references, not as assets used in the Unreal Engine project.
+
+• Leonardo AI — Used for generating video intro background clips for the
+  gameplay demonstration video.
+
+All AI tools were used as learning aids and productivity tools. The actual
+Niagara particle systems, materials, and parameter configurations were
+built manually in Unreal Engine 5 by the student.
+
+--------------------------------------------------
+TEXTURES AND ASSETS
+--------------------------------------------------
+
+• No third-party marketplace assets were used
+• No pre-built particle effect packs were used
+• All Niagara systems and materials were created from scratch
+• Starter Content included with the UE5 Blank project template is licensed
+  under the Unreal Engine EULA (Epic Games)
+
+AI-Generated Concept Art:
+• Effect 1 concept image — Generated using Google Gemini AI
+• Effect 2 concept image — Generated using Google Gemini AI
+• These images are used for documentation purposes only and are not
+  runtime assets in the Unreal Engine project
+
+--------------------------------------------------
+VIDEO & PROJECT LINKS
+--------------------------------------------------
+
+GitHub Repository:
+https://github.com/YeshwanthBalaji0412/ChronosZero_ParticleEffects
+
+Gameplay and Walkthrough Video:
+https://youtu.be/C2xIRVy2gIQ
+
+--------------------------------------------------
+SOFTWARE AND ENGINE
+--------------------------------------------------
+
+• Unreal Engine 5 (Epic Games)
+• OBS Studio / macOS Screen Recorder — Screen recording
+• CapCut — Video editing
+• Google Gemini — Concept art generation
+• Leonardo AI — Video intro generation
+
+--------------------------------------------------
+DECLARATION
+--------------------------------------------------
+
+I confirm that this submission represents my original academic work.
+All external tutorials, AI tools, assets, and resources used during
+development have been properly acknowledged above.
+
+The two Niagara particle effects (NS_DataCoreVortex and NS_LockdownSparks)
+and three custom materials (M_EnergyParticle, M_SparkParticle, M_SmokeWisp)
+were built from scratch in Unreal Engine 5. Tutorial techniques from
+CGHOW (YouTube) were used as foundational learning references and adapted
+with significant original modifications as documented in this file.
+
+This project was developed for educational purposes under the
+requirements of CSYE7270 – Building Virtual Environments.
